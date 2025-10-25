@@ -1,0 +1,46 @@
+create database bakkal;
+go
+use bakkal;
+go
+create table urun(
+urun_id int ,
+urun_adi varchar(50),
+urun_fiyati int,
+urun_tarihi datetime,
+siparis_id int,
+musteri_id int);
+create table siparis(
+siparis_id int primary key,
+musteri_id int,
+miktar int);
+create table borc(
+borc_id int,
+borc_adi varchar(50),
+musteri_id int);
+create table musteriler(
+musteri_id int primary key,
+musteri_adi varchar(50),
+musteri_adresi varchar(50),
+musteri_telefonu int,
+satis_id int,
+alis_id int);
+create table satıs(
+satıs_id int primary key,
+satılan_urun_adi varchar(50),
+satis_fiyati int);
+create table alis(
+alınan_id int primary key,
+alinan_urun_adi varchar(50),
+alis_fiyati int);
+
+
+insert into borc(borc_id,borc_adi,musteri_id)
+values(1,ahmet,2);
+
+select * from borc
+
+update siparis
+set siparis_id= 1 , musteri_id=2 ,miktar=3 
+where siparis_id=1;
+
+delete from borc where borc_adi=1
